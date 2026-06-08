@@ -1,0 +1,13 @@
+[build]
+  # Install dependencies before building so the Vite CLI is available.
+  # `vite` lives in devDependencies; without an explicit install step the
+  # deploy reaches `npm run build` with no node_modules and fails with
+  # "vite: not found" (exit code 127).
+  command = "npm install && npm run build"
+  publish = "dist"
+
+# Single-page app fallback so React Router client-side routes resolve.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
